@@ -1,0 +1,36 @@
+CREATE TABLE employee (eid INT,fname VARCHAR(50),lname VARCHAR(50),age INT,salary INT NULL,dept VARCHAR(20),doj DATE);
+INSERT INTO employee (eid, fname, lname, age, salary, dept, doj) VALUES
+(1, 'rajeev', 'sukla', 23, 12000, '.net', '2011-10-23'),
+(2, 'sowmya', 'kumari', 23, 19000, 'db', '2010-11-13'),
+(3, 'kishore', 'kumar', 27, 36000, 'android', '2011-10-16'),
+(4, 'abimanyu', 'biswal', 22, NULL, 'android', '2010-02-20'),
+(5, 'soni', 'kumar', 24, 21800, '.net', '2009-06-21'),
+(6, 'anu', '_singh', 22, 12000, 'db', '2010-10-23'),
+(7, '_dinesh', 'moh%anty', 23, 15000, '.net', '2009-08-26'),
+(8, 'nishala', '_kumari', 22, 18000, 'db', '2008-07-19'),
+(9, 'noureen','shaik', 23, 12000, '.net', '2011-10-23');
+select*from employee;
+select concat(fname,lname) as 'full name', age from employee order by age;
+select fname, lname, salary from employee order by salary desc;
+select fname, lname, eid from employee order by lname, fname desc;
+select fname,age from employee order by concat('Hello'+fname+lname) desc;
+select * from employee order by age desc;
+select distinct fname, age from employee;
+select distinct age, dept from employee;
+select distinct fname, age,dept from employee order by dept desc;
+select fname, lname, age from employee limit 3;
+select * from employee where age>22;
+select * from employee where age between 23 and 25;
+select age, count(*) as 'count' from employee group by age;
+select dept from employee group by dept;
+select max(age) as 'max age',salary from employee group by salary;
+select lname,MIN(age) from employee group by salary,lname;
+select salary,MAX(age) as 'max age' from employee group by salary;
+select (fname,' ',lname) as 'fullname' from employee where salary >( select salary from employee where eid=4 );
+select * from employee where salary > (select avg(salary) from employee where dept='db');
+select * from employee where salary between (select min(salary) from employee where dept='db') and (select min(salary) from employee where dept='.net');
+select * from emoloyee where age=(select age from patient where pid in (1,3,6));
+SELECT *FROM employee WHERE age > (SELECT age FROM employee WHERE eid = 3);
+SELECT *
+FROM employee WHERE dept = (SELECT dept FROM employee WHERE eid = 6);
+SELECT *FROM employee WHERE age NOT IN (SELECT age FROM employee WHERE eid IN (1,3,9));
